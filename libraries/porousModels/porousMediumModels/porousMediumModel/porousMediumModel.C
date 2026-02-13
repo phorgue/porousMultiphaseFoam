@@ -87,19 +87,6 @@ Foam::porousMediumModel::porousMediumModel
         ),
         mesh,
         dimensionedScalar("",sourceDims,0)
-    ),
-    exchangeTerm_
-    (
-        IOobject
-        (
-            "exchangeTerm",
-            mesh.time().timeName(),
-            mesh,
-            IOobject::READ_IF_PRESENT,
-            IOobject::NO_WRITE
-        ),
-        mesh,
-        dimensionedScalar("",sourceDims,0)
     )
 {
     auto Kfactor(transportProperties.getOrDefault<scalar>("Kfactor",1));
@@ -131,6 +118,7 @@ void Foam::porousMediumModel::check_K()
 
 void Foam::porousMediumModel::check_K(volScalarField& Kfield, const dictionary& dict)
 {
+
     if (gMax(Kfield) == 0) {
         FatalErrorIn("porousMediumModel.C") <<
             "Field " << Kfield.name() << " is equal to zero. You should specify value in " << dict.name()
