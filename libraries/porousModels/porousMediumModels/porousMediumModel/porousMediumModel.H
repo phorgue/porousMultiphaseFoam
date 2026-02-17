@@ -69,6 +69,9 @@ protected:
     //- Reference to the main dictionary
     const IOdictionary& transportProperties_;
 
+    //- Name of the porous region (optional)
+    const word porousRegion_;
+
     //- porosity field
     volScalarField eps_;
 
@@ -102,8 +105,7 @@ public:
     );
 
     //- Destructor
-    virtual ~porousMediumModel()
-        {}
+    virtual ~porousMediumModel() = default;
 
     //- Return mesh
     const fvMesh& mesh() const {return mesh_;}

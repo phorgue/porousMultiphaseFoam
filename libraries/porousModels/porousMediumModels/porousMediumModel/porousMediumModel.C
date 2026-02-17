@@ -49,6 +49,7 @@ Foam::porousMediumModel::porousMediumModel
     :
     mesh_(mesh),
     transportProperties_(transportProperties),
+    porousRegion_(porousRegion),
     eps_
     (
         IOobject
@@ -113,7 +114,9 @@ void Foam::porousMediumModel::check_eps() const
 
 void Foam::porousMediumModel::check_K()
 {
+    Info << "Porous medium properties for " << porousRegion_ << nl << "{" << endl;
     check_K(K_, transportProperties_);
+    Info << "}\n" << endl;
 }
 
 void Foam::porousMediumModel::check_K(volScalarField& Kfield, const dictionary& dict)
