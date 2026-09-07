@@ -27,3 +27,7 @@ log.*
 
 # IDE files
 .vscode/
+
+# third party
+third-party
+libraries/phreeqcRM
