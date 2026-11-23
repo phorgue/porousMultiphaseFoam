@@ -138,15 +138,14 @@ int main(int argc, char *argv[])
         scalar residual = ddEqn.solve();
 
         //- Residual computation
+        outputEvent->write();
         if (steady)
         {
             if (residual < residualPotential) runTime.writeAndEnd();
-            else runTime.write();
         }
         else
         {
             MDTM.updateAllDerivatives();
-            outputEvent->write();
         }
 
         Info<< "ExecutionTime = " << runTime.elapsedCpuTime() << " s"

@@ -195,19 +195,15 @@ noConvergence :
 
         hEqn.info();
 
+        outputEvent->write();
         if (steady)
         {
-            runTime.write();
             if (writeResiduals)
                 if (Pstream::master()) residualFile << runTime.timeName() << " " << residualDelta.first() << endl;
             if (residualDelta.first() < Picard.tolerance() && residualDelta.first() < Newton.tolerance())
             {
                 runTime.writeAndEnd();
             }
-        }
-        else
-        {
-            outputEvent->write();
         }
 
         Info<< "ExecutionTime = " << runTime.elapsedCpuTime() << " s"
