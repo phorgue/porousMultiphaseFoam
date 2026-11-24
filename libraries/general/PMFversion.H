@@ -44,7 +44,7 @@ namespace Foam
 
 class PMFversion {
 
-    const int version_ = 2503;
+    const int version_ = 2611;
     const int subversion_ = 0;
     const bool beta_ = false;
 

@@ -1,7 +1,7 @@
 
-### Libraries
+## Libraries
 
-- porousMediumModels/dualPorosity
+### porousMediumModels/dualPorosity
 
   - Matrix pressure head solver improvements
   - Three methods are now available to solve hMatrix/hFracture coupling with
@@ -11,9 +11,11 @@
   - seepage cells are transfered to hMatrix to impose fixed values
   - relax() has been removed for hMatrixEqn (unable to converge with relaxation)
 
-### Bug fixes
+## Bug fixes
 
-- error in dkrdb Brooks and Corey computation
+  - error in dkrdb Brooks and Corey computation
+  - fix massBalance CSV output for steady runs
+  - fix U/phi writing when outputEvent is present
 
 ************************
 *** PMF v2503
