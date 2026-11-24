@@ -70,7 +70,7 @@ int main(int argc, char *argv[])
 
     autoPtr<sourceEventFile> sourceEvent = sourceEventFile::New("sourceEventFileWater", transportProperties);
     sourceEvent->init(runTime, Sb.name(), mesh, sourceTerm.dimensions());
-    autoPtr<outputEventFile> outputEvent = outputEventFile::New(runTime, mesh);
+    autoPtr<outputEventFile> outputEvent = outputEventFile::New(runTime, U, phi);
     outputEvent->addField(Sb, phi, eps, "waterMassBalance.csv", true);
     outputEvent->init();
 

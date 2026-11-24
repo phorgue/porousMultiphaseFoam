@@ -99,7 +99,7 @@ int main(int argc, char *argv[])
     multiDtManager MDTM(runTime, sourceEventList, infiltrationEventList);
     MDTM.addField(ddEqn.potential(), ddEqn.dryCellIDList());
 
-    autoPtr<outputEventFile> outputEvent = outputEventFile::New(runTime, mesh, ddEqn.zScale());
+    autoPtr<outputEventFile> outputEvent = outputEventFile::New(runTime, fluidPhase().U(), ddEqn.phi(), ddEqn.zScale());
     outputEvent->addField(ddEqn.hwater(), ddEqn.phi(), pmModel.eps(), "waterMassBalance.csv");
     outputEvent->addSourceTerm("fixedPoints", ddEqn.flowInOutFixedPoints());
     outputEvent->addSourceTerm("seepage", ddEqn.flowOutSeepage());

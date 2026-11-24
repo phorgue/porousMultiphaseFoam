@@ -85,7 +85,7 @@ void Foam::outputField::writeHeader() {
 }
 
 template<class Type, template<class> class PatchField, class TypeMesh>
-Foam::GeometricField<Type, PatchField, TypeMesh> Foam::outputField::timeInterpolate
+Foam::GeometricField<Type, PatchField, TypeMesh> Foam::timeInterpolate
 (
     const GeometricField<Type, PatchField, TypeMesh>& field,
     const word& timeName,
@@ -109,6 +109,30 @@ Foam::GeometricField<Type, PatchField, TypeMesh> Foam::outputField::timeInterpol
     if (writeField) ifield.write();
 
     return ifield;
+}
+
+namespace Foam {
+  // Explicit instantiations of timeInterpolate for common types
+    template GeometricField<scalar, fvPatchField, volMesh> timeInterpolate(
+        const GeometricField<scalar, fvPatchField, volMesh>&,
+        const word&,
+        scalar,
+        bool
+    );
+    
+    template GeometricField<vector, fvPatchField, volMesh> timeInterpolate(
+        const GeometricField<vector, fvPatchField, volMesh>&,
+        const word&,
+        scalar,
+        bool
+    );
+    
+    template GeometricField<scalar, fvsPatchField, surfaceMesh> timeInterpolate(
+        const GeometricField<scalar, fvsPatchField, surfaceMesh>&,
+        const word&,
+        scalar,
+        bool
+    );
 }
 
 void Foam::outputField::addSourceTerm(const word& name, const scalar& value) {

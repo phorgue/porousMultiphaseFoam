@@ -124,10 +124,10 @@ int main(int argc, char *argv[])
     if (meshT.dynamic()) MDTM.setDynamicMesh(true);
 
     //-Output event
-    autoPtr<outputEventFile> outputEventF = outputEventFile::New(runTime, mesh);
+    autoPtr<outputEventFile> outputEventF = outputEventFile::New(runTime, fluidPhase->U(), hEqn.phi());
     outputEventF->addField(hEqn.h(), hEqn.phi());
     outputEventF->addField(hEqn.theta(), hEqn.phi(), "waterMassBalance.csv", true);
-    autoPtr<outputEventFile> outputEventT = outputEventFile::New(runTime, meshT);
+    autoPtr<outputEventFile> outputEventT = outputEventFile::New(runTime, UthetaT, phiT);
     forAll(composition.Y(), speciei) {
         outputEventT->addField(composition.Y()[speciei], phiT, thetaT, composition.R(speciei), composition.Y()[speciei].name()+"massBalance.csv");
     }

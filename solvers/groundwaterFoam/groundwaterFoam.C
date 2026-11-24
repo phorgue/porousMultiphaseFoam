@@ -103,7 +103,7 @@ int main(int argc, char *argv[])
     MDTM.addField(hEqn.h(), fixedPotentialIDListPtr);
 
     //- output event
-    autoPtr<outputEventFile> outputEvent = outputEventFile::New(runTime, mesh);
+    autoPtr<outputEventFile> outputEvent = outputEventFile::New(runTime, fluidPhase().U(), hEqn.phi());
     outputEvent->addField(hEqn.h(), hEqn.phi());
     outputEvent->addField(hEqn.theta(), hEqn.phi(), "waterMassBalance.csv", true);
     outputEvent->init();

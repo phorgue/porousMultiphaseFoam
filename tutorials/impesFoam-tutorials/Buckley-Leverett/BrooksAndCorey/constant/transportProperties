@@ -17,7 +17,7 @@ FoamFile
 
 activateCapillarity	0.;
 
-eps eps [0  0  0 0 0 0 0] 0.5;
+eps  [0  0  0 0 0 0 0] 0.5;
 
 phase.a
 {

@@ -107,7 +107,7 @@ int main(int argc, char *argv[])
     MDTM.addField(ddEqn.hwater(), ddEqn.dryCellIDList());
     forAll(composition.Y(), speciesi) MDTM.addField(composition.Y()[speciesi], ddEqn.dryCellIDList());
 
-    autoPtr<outputEventFile> outputEvent = outputEventFile::New(runTime, mesh, ddEqn.zScale());
+    autoPtr<outputEventFile> outputEvent = outputEventFile::New(runTime, fluidPhase().U(), ddEqn.phi(), ddEqn.zScale());
     outputEvent->addField(ddEqn.hwater(), ddEqn.phi(), pmModel.eps(), "waterMassBalance.csv");
     outputEvent->addSourceTerm("fixedPoints", ddEqn.flowInOutFixedPoints());
     outputEvent->addSourceTerm("seepage", ddEqn.flowOutSeepage());

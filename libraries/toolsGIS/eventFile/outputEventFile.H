@@ -74,6 +74,10 @@ private:
     //- Link to Time
     Time& runTime_;
 
+    //- Velocity/Flux fields
+    const volVectorField& U_;
+    const surfaceScalarField& phi_;
+
     //- Time interpolation factor
     scalar ifactor_;
 
@@ -94,17 +98,18 @@ private:
 
 public:
 
-    static autoPtr<outputEventFile> New(Time&, const fvMesh&, scalar zscale = 1);
+    static autoPtr<outputEventFile> New(Time&,  const volVectorField& , const surfaceScalarField&, scalar zscale = 1);
 
     // Constructors
     //- Construct from fileName
     outputEventFile
     (
         const word& fileName,
+        Time&,
+        const volVectorField&,
+        const surfaceScalarField&,
         const bool& isPresent,
         const bool& CSVoutput,
-        Time&,
-        const fvMesh&,
         const scalar zscale
     );
 

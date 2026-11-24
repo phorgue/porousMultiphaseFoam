@@ -32,21 +32,27 @@ License
 
 // * * * * * * * * * * * * * * * * Constructors  * * * * * * * * * * * * * * //
 
-Foam::autoPtr<Foam::outputEventFile> Foam::outputEventFile::New(Foam::Time& runTime, const fvMesh& mesh, const scalar zscale)
+Foam::autoPtr<Foam::outputEventFile> Foam::outputEventFile::New
+(
+    Time& runTime,
+    const volVectorField& U,
+    const surfaceScalarField& phi,
+    const scalar zscale)
 {
     const bool isPresent = runTime.controlDict().found("outputEventFile");
     const bool CSVoutput = runTime.controlDict().lookupOrDefault("CSVoutput", false);
     word outputEventFileName = runTime.controlDict().lookupOrDefault<word>("outputEventFile","");
-    return autoPtr<Foam::outputEventFile>(new outputEventFile(outputEventFileName, isPresent, CSVoutput, runTime, mesh, zscale));
+    return autoPtr<Foam::outputEventFile>(new outputEventFile(outputEventFileName, runTime, U, phi, isPresent, CSVoutput, zscale));
 }
 
 Foam::outputEventFile::outputEventFile
 (
     const word& fileName,
+    Time& runTime,
+    const volVectorField& U, 
+    const surfaceScalarField& phi,
     const bool& isPresent,
     const bool& CSVoutput,
-    Time& runTime,
-    const fvMesh& mesh,
     const scalar zscale
 )
     :
@@ -54,17 +60,19 @@ Foam::outputEventFile::outputEventFile
     isPresent_(isPresent),
     CSVoutput_(CSVoutput),
     runTime_(runTime),
+    U_(U),
+    phi_(phi),
     zscale_(zscale),
     one_(
         IOobject
         (
             "one",
             runTime_.timeName(),
-            mesh,
+            U.mesh(),
             IOobject::NO_READ,
             IOobject::NO_WRITE
         ),
-        mesh,
+        U.mesh(),
         dimensionedScalar(dimless, 1)
     ),
     outputFields_(),
@@ -268,6 +276,8 @@ void Foam::outputEventFile::write() {
 
             scalar timeBackup = runTime_.timeOutputValue();
             runTime_.setTime(currentEventEndTime(), runTime_.timeIndex());
+            timeInterpolate(U_, runTime_.timeName(), ifactor_, true);
+            timeInterpolate(phi_, runTime_.timeName(), ifactor_, true);
             forAll(outputFields_, fieldi) {
                 outputFields_[fieldi].write(runTime_.timeName(), runTime_.value(), ifactor_);
             }

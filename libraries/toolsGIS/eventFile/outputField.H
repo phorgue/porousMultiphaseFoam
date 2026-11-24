@@ -50,6 +50,14 @@ namespace Foam {
     Class outputEventFile Declaration
 \*---------------------------------------------------------------------------*/
 
+template<class Type, template<class> class PatchField, class TypeMesh> GeometricField<Type, PatchField, TypeMesh>
+timeInterpolate(
+        const GeometricField<Type, PatchField, TypeMesh>&,
+        const word& timeName,
+        scalar ifactor,
+        bool writeField = true
+        );
+
 class outputField {
 
 private:
@@ -69,13 +77,7 @@ private:
     List<const scalar*> sourceValues_;
     List<scalar> sourceOldValues_;
 
-    template<class Type, template<class> class PatchField, class TypeMesh> GeometricField<Type, PatchField, TypeMesh>
-            timeInterpolate(
-                    const GeometricField<Type, PatchField, TypeMesh>&,
-                    const word& timeName,
-                    scalar ifactor,
-                    bool writeField = true
-                    );
+
 
 public:
     //- constructor

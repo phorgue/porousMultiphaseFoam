@@ -93,7 +93,7 @@ int main(int argc, char *argv[])
     forAll(composition.Y(), speciesi) MDTM.addField(composition.Y()[speciesi]);
 
     //- Output events
-    autoPtr<outputEventFile> outputEvent = outputEventFile::New(runTime, mesh, ddEqn.zScale());
+    autoPtr<outputEventFile> outputEvent = outputEventFile::New(runTime, fluidPhase().U(), ddEqn.phihwater(), ddEqn.zScale());
     forAll(composition.Y(), speciei) {
         outputEvent->addField(composition.Y()[speciei], ddEqn.phihwater(), pmModel.eps(), ddEqn.hwater(), composition.R(speciei), composition.Y()[speciei].name()+"massBalance.csv");
      //   outputEvent->addSourceTerm("seepage", outflowSeepageTracer[speciei]);

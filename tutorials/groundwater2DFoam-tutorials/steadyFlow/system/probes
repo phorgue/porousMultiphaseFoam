@@ -12,7 +12,7 @@ interpolationScheme cellPoint;
 writeControl    timeStep;
 writeInterval   1;
 
-fields (potential C);
+fields (potential);
 probeLocations
 (
     (605.29 4801.18 50)
